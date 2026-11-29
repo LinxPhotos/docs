@@ -1,0 +1,33 @@
+= Product tour
+:description: Real screenshots of the live Linx Photos site and the InstaLay editor.
+:page-audience: Photographers evaluating Linx Photos or InstaLay
+:page-usage-context: Public product screenshots (not a setup guide)
+:page-diataxis: explanation
+:page-keywords: linx photos, instalay, screenshots, galleries, canvas editor
+
+These stills were captured from the live sites at https://linx.photos[linx.photos] and https://app.instalay.linx.photos[app.instalay.linx.photos]. They show the current product UI — not mockups.
+
+The https://linx.photos/[Linx Photos] homepage itself is left as a marketing page; this tour is the place for a closer look.
+
+== Linx Photos
+
+https://linx.photos/[linx.photos] is the album host: private galleries, share links, staged publishing, and the bridge into InstaLay.
+
+.The Linx Photos homepage
+image::linx-photos-home.jpg[alt="The Linx Photos homepage — photo and album hosting with social media scheduling",width=800]
+
+.About Linx Photos
+image::linx-photos-about.png[alt="The About page, with the public-domain lynx illustration and a short statement of the product",width=800]
+
+.Public plans
+image::linx-photos-pricing.png[alt="The public plans page, including the paid plan, the ad-free add-on, and upcoming tiers",width=800]
+
+== InstaLay
+
+https://app.instalay.linx.photos[InstaLay] is the canvas editor: batch-frame photos for Instagram without awkward crops, choose a mat and border, and build tapestry carousels. The marketing site and install guides live at https://instalay.linx.photos[instalay.linx.photos].
+
+.The InstaLay welcome screen
+image::instalay-welcome.png[alt="The InstaLay welcome screen, with a New project button",width=800]
+
+.The InstaLay editor
+image::instalay-editor.png[alt="The InstaLay editor with a sample project open, showing the batch canvas, aspect ratios, and photographic mat settings",width=800]

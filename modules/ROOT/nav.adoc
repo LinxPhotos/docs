@@ -1,4 +1,5 @@
 * xref:index.adoc[Introduction]
+* xref:product-tour.adoc[Product tour]
 * xref:architecture.adoc[Architecture]
 * xref:saas-magic.adoc[SaaS Magic]
 * xref:how-to-setup.adoc[Setup Guide]

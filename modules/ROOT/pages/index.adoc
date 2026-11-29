@@ -26,6 +26,8 @@ Welcome to the official documentation for **Linx Photos**, the "Zero-Config" Saa
 
 Linx Photos goes beyond simple image hosting. It is an end-to-end ecosystem designed to handle high-resolution asset delivery, legally binding contract automation, and seamless integration into any photographer's existing website.
 
+For a look at the current UI, see the xref:product-tour.adoc[product tour] — screenshots of the live linx.photos site and the InstaLay editor.
+
 == Core Features
 
 * **High-Speed CDN Galleries**: Optimized for professional portfolios.
