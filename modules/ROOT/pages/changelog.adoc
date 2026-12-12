@@ -21,6 +21,10 @@ Last updated:: {page-last-edited}
 ****
 endif::[]
 
+== 2026-12-12 — Facto v0.5 and Valentus 4
+
+* Moved the hub from Valentus 2 with individually pinned extensions to the rolling Facto stack 0.5 (hub profile) and the rolling Valentus 4 bundle, and refreshed the lockfile. page-context and page-edit now come from the pack (photo-service keyword pages unchanged). The head-meta and footer overrides were rebuilt on the Valentus 4 partials and the footer includes the light/dark toggle slot.
+
 == Unreleased
 
 * Pin page-context `v0.6.4` / page-edit `v0.2.3` so View|Edit stays in the page-context lead (fixes component-home placement above the top navbar). Rebuild after Valentus `v2` rolling release for the restored home icon + Version kicker.

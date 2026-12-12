@@ -1,14 +1,24 @@
+{{!-- Hub override of the Valentus 4 head-meta: the bundle partial plus the Linx brand overlay and favicons after the Valentus sheets. --}}
 {{!--
-  Vendored from valentus-theme 2.0.23+; keep the full CSS chain + FOUC hold.
-  Hub-only: Linx brand overlay + favicons after Valentus sheets.
+  HACK (interim paint-hold): hide the document until layered supplemental CSS has
+  loaded, preference attrs are set, and web fonts are ready. Default UI paints
+  site.css first; Valentus then applies the paint (slot) / layout / visual / read-width /
+  font-size (and often a site brand overlay). Google Fonts use display=swap, so
+  releasing before font files arrive causes a FOUT width jump on refresh.
+
+  Pending better upstream: compile theme + layout tokens into a single site.css
+  and ship the FOUC preference contract in antora-ui-default (dark mode: !207;
+  supplemental cascade: !213). Remove this hold when first paint no longer depends
+  on post-site.css layers / remote webfonts.
 --}}
 <style>
-html.adt-fouc-pending { visibility: hidden !important; }
+html.valentus-fouc-pending { visibility: hidden !important; }
 </style>
 <script>
-document.documentElement.classList.add('adt-fouc-pending')
+document.documentElement.classList.add('valentus-fouc-pending')
 </script>
-<link rel="stylesheet" href="{{{uiRootPath}}}/css/site-extra.css">
+{{!-- Paint (slot) + valentus-chrome.css live in head-styles.hbs since 4.3.2, so a
+  hub override of this partial cannot drop the colour layer. --}}
 <meta name="dm-navbar" content="{{or site.keys.darkModeNavbar 'light'}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,67 +28,57 @@ document.documentElement.classList.add('adt-fouc-pending')
 <link rel="stylesheet" href="{{{uiRootPath}}}/css/site-read-width.css">
 <link rel="stylesheet" href="{{{uiRootPath}}}/css/site-font-size.css">
 <link rel="stylesheet" href="{{{uiRootPath}}}/css/site-math.css">
+<link rel="stylesheet" href="{{{uiRootPath}}}/css/site-themed-svg.css">
+<link rel="stylesheet" href="{{{uiRootPath}}}/css/site-inline-title-code.css">
 <link rel="stylesheet" href="{{{uiRootPath}}}/css/linx-brand.css">
 <link rel="icon" href="{{{uiRootPath}}}/img/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{{{uiRootPath}}}/img/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
 <link rel="icon" href="{{{uiRootPath}}}/img/favicon.ico" sizes="any">
+{{!-- Color scheme: html.dark-theme / data-theme come from the chassis
+  @antora-supplemental/color-scheme head hook (playbook extension). Valentus only
+  maps its dm-navbar key to the html hook here. --}}
 <script>
 (function () {
-  const dmNavbar = document.querySelector('meta[name="dm-navbar"]')
-  if (dmNavbar && dmNavbar.content) {
-    document.documentElement.dataset.dmNavbar = dmNavbar.content
-  }
-  const MODE = 'antora-theme-mode'
-  const LEGACY = 'antora-theme'
-  function mode() {
-    const m = localStorage.getItem(MODE)
-    if (m === 'system' || m === 'dark' || m === 'light') return m
-    const o = localStorage.getItem(LEGACY)
-    if (o === 'dark' || o === 'light') return o
-    return 'system'
-  }
-  function isDark() {
-    const m = mode()
-    if (m === 'dark') return true
-    if (m === 'light') return false
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-  }
-  if (isDark()) document.documentElement.classList.add('dark-theme')
+  var m = document.querySelector('meta[name="dm-navbar"]')
+  if (m && m.content) document.documentElement.dataset.dmNavbar = m.content
 })()
 </script>
+{{!-- read-width FOUC (same as ui-modules/packages/read-width/ui/js/valentus-read-width-fouc.js) --}}
 <script>
 (function () {
   try {
-    var w = localStorage.getItem('adt-read-width')
+    var w = localStorage.getItem('valentus-read-width')
     document.documentElement.setAttribute(
-      'data-adt-read-width',
+      'data-valentus-read-width',
       w === 'narrow' || w === 'comfortable' || w === 'wide' ? w : 'comfortable'
     )
   } catch (e) {
-    document.documentElement.setAttribute('data-adt-read-width', 'comfortable')
+    document.documentElement.setAttribute('data-valentus-read-width', 'comfortable')
   }
 })()
 </script>
+{{!-- font-size FOUC (same as ui-modules/packages/font-size/ui/js/valentus-font-size-fouc.js) --}}
 <script>
 (function () {
   try {
-    var s = localStorage.getItem('adt-font-size')
+    var s = localStorage.getItem('valentus-font-size')
     document.documentElement.setAttribute(
-      'data-adt-font-size',
+      'data-valentus-font-size',
       s === 'small' || s === 'medium' || s === 'large' ? s : 'medium'
     )
   } catch (e) {
-    document.documentElement.setAttribute('data-adt-font-size', 'medium')
+    document.documentElement.setAttribute('data-valentus-font-size', 'medium')
   }
 })()
 </script>
+{{!-- Webfont FOUT: kick loads, then release paint-hold (3s timeout if CDN stalls). --}}
 <script>
 (function () {
   var released = false
   function release () {
     if (released) return
     released = true
-    document.documentElement.classList.remove('adt-fouc-pending')
+    document.documentElement.classList.remove('valentus-fouc-pending')
   }
   var fallback = setTimeout(release, 3000)
   function finish () {

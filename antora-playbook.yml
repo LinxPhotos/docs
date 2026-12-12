@@ -1,5 +1,5 @@
-# Linx Photos docs hub — Valentus v2 + Facto essentials
-# (Lunr, STEM, Kroki, page-context, page-edit, build-stack).
+# Linx Photos docs hub — Valentus v4 + the rolling Facto stack v0.5 (hub profile:
+# Lunr, STEM, Kroki, page-context, page-edit, build-stack, diagnostics).
 # Single-component hub: skip site-nav-tree / nav-typology.
 site:
   title: Linx Photos Documentation
@@ -18,12 +18,11 @@ urls:
 
 antora:
   extensions:
-    - '@antora/lunr-extension'
-    - '@antora-supplemental/build-stack'
-    - '@antora-supplemental/page-edit'
-    - require: '@antora-supplemental/page-context/antora'
-      component: photo-service
-      path: keywords
+    - require: '@antora-supplemental/facto-stack'
+      profile: hub
+      pageContextAntora:
+        component: photo-service
+        path: keywords
 
 content:
   sources:
@@ -33,7 +32,7 @@ content:
 
 ui:
   bundle:
-    url: https://github.com/antora-supplemental/valentus-theme/releases/download/v2/ui-bundle.zip
+    url: https://github.com/antora-supplemental/valentus-theme/releases/download/v4/ui-bundle.zip
     snapshot: true
   supplemental_files: ./supplemental-ui
 
